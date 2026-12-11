@@ -85,8 +85,8 @@ function show(p,a=0){cur=p;curArg=a;if(p=='home'){pg.style.display='none';setNav
   h=head(C.quick[0].t)+`<input class="in" id="sq" placeholder="جستجوی نام کتاب یا نویسنده" value="${esc(lq)}"><div class="chips"><button class="chip ${lc?'':'on'}" data-cat="">همه</button>${cats.map(c=>`<button class="chip ${lc==c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}<button class="chip ${lc=='__mine'?'on':''}" data-cat="__mine">★ کتاب‌های من</button></div><div class="grid" id="gr">${grid(libList())}</div>`}
  else if(p=='book'){const b=C.books[a];if(!b){return show('lib')}const sv=mine.includes(b.t);
   h=head('معرفی کتاب','lib')+`<div class="dt">${cov(b,a)}<h2>${esc(b.t)}</h2><div class="m">${esc(b.a)} · ${esc(b.cat)} · ★ ${esc(b.rate)}</div><p>${esc(b.desc)}</p><div style="text-align:center;margin-top:14px"><button class="btn" data-mine="${esc(b.t)}">${sv?'حذف از کتاب‌های من':'افزودن به کتاب‌های من'}</button></div></div>`}
- else if(p=='cafe'){setNav(-1);h=head('کیف پول سکه')+'<div class="box"><b>کیف پول سکه</b><p class="mm">خرید بسته‌های سکه، مشاهده تراکنش‌ها و ارتباط با مدیریت</p><button class="btn" data-go="cafe">ورود به کیف پول</button></div>'}else if(p=='istk'){setNav(2);h=head(C.quick[2].t)+`<div class="grid">${C.modals.map((m,i)=>`<div class="gc" data-md="${i}"><div class="cov" style="height:110px;background:${GR[i%5]}"><svg class="i" style="width:28px;height:28px;color:var(--gold)"><use href="#sp"/></svg></div><b>${esc(m.t)}</b><small>${esc(m.s)}</small></div>`).join('')}</div>`}
- else if(p=='modal'){setNav(2);const m=C.modals[a]||{t:'',b:''};const mids=['sababModal','marSepModal','aghatModal','marriageAgeModal','sotareChiniModal','mohabbatModal','rastegooModal','elateBimariModal','elateBimari12Modal','behboodModal','amadanModal','bahtModal','setareModal','abjadCalcModal','simpleMathModal','advancedMathModal','dalilModal','ramlModal','hamzadModal','mokashefeMokelinModal','sherakatModal','dostDoshmaniModal','mokelModal','asmaniModal','tilsmModal'];const logo=im(C.brand.logo)?`<img class="modal-logo-img" src="${im(C.brand.logo)}" alt="لوگو">`:($('#lg')?$('#lg').outerHTML.replace('id="lg"','class="modal-logo-svg"'):'<span class="modal-logo-fallback">✦</span>');h=head('مودال‌ها','istk')+`<section class="modal-panel"><div class="modal-brand">${logo}</div><h2 class="modal-title">${esc(m.t)}</h2><section class="toolform" id="${mids[a]||('modalTool'+a)}">${(window.ASRAR_MODAL_HTML&&window.ASRAR_MODAL_HTML[a])||''}</section><details class="modal-guide"><summary>راهنمای استفاده از این پنجره</summary><div class="txt">${esc(m.b||'راهنمایی برای این بخش ثبت نشده است.').split('\n').map(l=>`<p>${l}</p>`).join('')}</div></details></section>`}
+ else if(p=='cafe'){setNav(-1);h=head('کیف پول سکه')+'<div class="box"><b>کیف پول سکه</b><p class="mm">خرید بسته‌های سکه، مشاهده تراکنش‌ها و ارتباط با مدیریت</p><button class="btn" data-go="cafe">ورود به کیف پول</button></div>'}else if(p=='istk'){setNav(2);const modalIcons=['📜','💍','💍','💍','⭐','❤️','💬','🩺','🩺','🩺','🤝','👥','🚶','👑','🌟','🔢','🧮','🧮','❓','🎲','👥','🔮','📿','🌟','🧿'];h=head(C.quick[2].t)+`<div class="grid">${C.modals.map((m,i)=>`<div class="gc" data-md="${i}"><div class="cov" style="height:110px;background:${GR[i%5]};display:flex;align-items:center;justify-content:center;font-size:34px">${modalIcons[i]||"📜"}</div><b>${esc(m.t)}</b><small>${esc(m.s)}</small></div>`).join('')}</div>`}
+ else if(p=='modal'){setNav(2);const m=C.modals[a]||{t:'',b:''};const mids=['sababModal','marSepModal','aghatModal','marriageAgeModal','sotareChiniModal','mohabbatModal','rastegooModal','elateBimariModal','elateBimari12Modal','behboodModal','sherkatModal','dostDoshmaniModal','amadanModal','bahtModal','setareModal','abjadCalcModal','simpleMathModal','advancedMathModal','dalilModal','ramlModal','hamzadModal','mokashefeMokelinModal','mokelModal','asmaniModal','tilsmModal'];const logo=im(C.brand.logo)?`<img class="modal-logo-img" src="${im(C.brand.logo)}" alt="لوگو">`:($('#lg')?$('#lg').outerHTML.replace('id="lg"','class="modal-logo-svg"'):'<span class="modal-logo-fallback">✦</span>');h=head('مودال‌ها','istk')+`<section class="modal-panel"><div class="modal-brand">${logo}</div><h2 class="modal-title">${esc(m.t)}</h2><section class="toolform" id="${mids[a]||('modalTool'+a)}">${(window.ASRAR_MODAL_HTML&&window.ASRAR_MODAL_HTML[a])||''}</section><details class="modal-guide"><summary>راهنمای استفاده از این پنجره</summary><div class="txt">${esc(m.b||'راهنمایی برای این بخش ثبت نشده است.').split('\n').map(l=>`<p>${l}</p>`).join('')}</div></details></section>`}
  else if(p=='tools'){setNav(3);h=head('ابزارها')+'<div class="box"><b>کیف پول سکه و پیام‌ها</b><p class="mm">مدیریت موجودی سکه، مشاهده تراکنش‌ها و ارتباط مستقیم با مدیریت.</p><button class="btn" data-go="cafe">ورود به کیف پول و پیام‌ها</button></div><div class="box"><b>دعاها و اذکار</b><p class="mm">دسترسی به دعاها، ذکر روز و مطالب معنوی برنامه.</p><button class="btn" data-go="comm">مشاهده دعاها و اذکار</button></div><div class="box"><b>قوانین و مقررات</b><p class="mm">هزینه سکه، سفارش، پشتیبانی و حدود استفاده از نتایج.</p><button class="btn" data-go="rules">مشاهده قوانین</button></div><p class="mm">مودال‌های اصلی در بخش مستقل خودشان باقی می‌مانند و در این صفحه نمایش داده نمی‌شوند.</p>'}
   else if(p=='comm'){setNav(-1);h=head(C.quick[3].t)+C.duas.map(d=>`<details class="box"><summary class="sm">${esc(d.t)}</summary><div class="txt" style="margin-top:8px">${esc(d.b).split('\n').map(l=>`<p>${l}</p>`).join('')}</div></details>`).join('')}
  else if(p=='mine'){setNav(3);h=head('کتاب‌های من')+`<div class="grid">${grid(C.books.map((b,i)=>[b,i]).filter(([b])=>mine.includes(b.t)))}</div>`}
@@ -150,7 +150,8 @@ window.ASRAR_LEGACY_ADMIN_OPEN=()=>{ADM=true;openAdm()};
  db=await claude.use('db');if(db)db.doc('site/content').onSnapshot(s=>{if(s.exists){C={...structuredClone(D),...s.data()};render()}startM()})}catch(e){}})();
 if(!HAS)try{const x=localStorage.getItem('site');if(x){const saved=JSON.parse(x);C={...structuredClone(D),...saved};if((saved.rev||0)<(D.rev||0)){C.books=structuredClone(D.books);C.secT=D.secT;C.rev=D.rev;}}}catch(e){}
 render();setNav(0);
-async function loadSupabaseContent(){if(!sbClient)return;const cfg=window.ASRAR_SUPABASE_CONFIG||{};try{const {data,error}=await sbClient.from(cfg.contentTable||'site_content').select('content').eq('key',cfg.contentKey||'main').maybeSingle();if(error)throw error;if(data?.content&&typeof data.content==='object'){C={...structuredClone(D),...data.content};render()}}catch(e){console.error('Supabase content load failed',e)}finally{startM()}}
+function mergeAsrarModalCatalog(remote,canonical){const base=Array.isArray(canonical)?canonical:[],source=Array.isArray(remote)?remote:[];return base.map(item=>{let saved=source.find(x=>x&&x.t===item.t);if(!saved&&item.s){const matches=source.filter(x=>x&&x.s===item.s);if(matches.length===1)saved=matches[0]}return saved?{...item,...saved,t:item.t,s:item.s}:{...item}})}
+async function loadSupabaseContent(){if(!sbClient)return;const cfg=window.ASRAR_SUPABASE_CONFIG||{};try{const {data,error}=await sbClient.from(cfg.contentTable||'site_content').select('content').eq('key',cfg.contentKey||'main').maybeSingle();if(error)throw error;if(data?.content&&typeof data.content==='object'){C={...structuredClone(D),...data.content};C.modals=mergeAsrarModalCatalog(data.content.modals,D.modals);render()}}catch(e){console.error('Supabase content load failed',e)}finally{startM()}}
 if(sbClient)loadSupabaseContent();
 
 // قفل کردن حرکت صفحه (جلوگیری از کشیده شدن کل اپ)
@@ -163,7 +164,7 @@ document.addEventListener('touchmove', function(e){
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});});}
 
 // Modal implementation layer: original supplied calculations + modal-specific forms
-window.ASRAR_MODAL_HTML = {"0": "<div class=\"input-group\">\n    <label>👤 اسم شما:</label>\n    <input type=\"text\" id=\"sababName\" placeholder=\"مثال: محمد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شما:</label>\n    <input type=\"text\" id=\"sababMother\" placeholder=\"مثال: فاطمه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 اسم روز:</label>\n    <select id=\"sababDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateSabab()\">🧮 محاسبه دلیل آینده</button>\n<div class=\"calculation-box\" id=\"sababCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"step1\"></div>\n    <div class=\"calculation-step\" id=\"step2\"></div>\n    <div class=\"calculation-step\" id=\"step3\"></div>\n    <div class=\"calculation-step\" id=\"step4\"></div>\n    <div class=\"calculation-step\" id=\"step5\"></div>\n</div>\n<div class=\"result-box\" id=\"sababResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"sababNumber\"></div>\n    <div class=\"result-description\" id=\"sababDescription\"></div>\n</div>", "1": "<div class=\"input-group\">\n    <label>♀️ اسم زن:</label>\n    <input type=\"text\" id=\"womanName\" placeholder=\"مثال: زهرا\">\n</div>\n<div class=\"input-group\">\n    <label>♂️ اسم مرد:</label>\n    <input type=\"text\" id=\"manName\" placeholder=\"مثال: علی\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateMohabbat()\">💓 محاسبه محبت</button>\n<div class=\"calculation-box\" id=\"mohabbatCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"mohabbatStep1\"></div>\n    <div class=\"calculation-step\" id=\"mohabbatStep2\"></div>\n    <div class=\"calculation-step\" id=\"mohabbatStep3\"></div>\n</div>\n<div class=\"result-box\" id=\"mohabbatResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"mohabbatNumber\"></div>\n    <div class=\"result-description\" id=\"mohabbatDescription\"></div>\n</div>", "2": "<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('rastegoo','rastegooTab',event)\">راستگویی</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('rastegoo','behboodTab',event)\">تشخیص بهبود بیمار</button>\n</div>\n\n<div class=\"tab-content active\" id=\"rastegooTab\">\n    <div class=\"input-group\">\n        <label>👤 اسم گوینده:</label>\n        <input type=\"text\" id=\"rastegooName\" placeholder=\"مثال: احمد\">\n    </div>\n    <div class=\"input-group\">\n        <label>📅 روز:</label>\n        <select id=\"rastegooDay\">\n            <option value=\"السبت\">السبت (شنبه)</option>\n            <option value=\"الاحد\">الاحد (یکشنبه)</option>\n            <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n            <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n            <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n            <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n            <option value=\"الجمعه\">الجمعه (جمعه)</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateRastegoo()\">💬 تشخیص راستگویی</button>\n    <div class=\"result-box\" id=\"rastegooResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"rastegooValue\"></div>\n        <div class=\"result-description\" id=\"rastegooDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"behboodTab\">\n    <div class=\"input-group\">\n        <label>🤒 اسم بیمار:</label>\n        <input type=\"text\" id=\"behboodName\" placeholder=\"مثال: مریم\">\n    </div>\n    <div class=\"input-group\">\n        <label>👩 اسم مادر بیمار:</label>\n        <input type=\"text\" id=\"behboodMother\" placeholder=\"مثال: سکینه\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateBehbood()\">💓 تشخیص بهبود</button>\n    <div class=\"result-box\" id=\"behboodResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"behboodValue\"></div>\n        <div class=\"result-description\" id=\"behboodDescription\"></div>\n    </div>\n</div>", "3": "<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('dostDoshmani','sherkatTab',event)\">شراکت تجاری</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('dostDoshmani','dostTab',event)\">تشخیص دوست/دشمن</button>\n</div>\n\n<div class=\"tab-content active\" id=\"sherkatTab\">\n    <div class=\"input-group\">\n        <label>👨‍💼 اسم شریک اول:</label>\n        <input type=\"text\" id=\"sharik1\" placeholder=\"مثال: حسن\">\n    </div>\n    <div class=\"input-group\">\n        <label>👨‍💼 اسم شریک دوم:</label>\n        <input type=\"text\" id=\"sharik2\" placeholder=\"مثال: حسین\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateSherkat()\">📈 محاسبه شراکت</button>\n    <div class=\"result-box\" id=\"sherkatResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"sherkatValue\"></div>\n        <div class=\"result-description\" id=\"sherkatDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"dostTab\">\n    <div class=\"input-group\">\n        <label>📅 روز:</label>\n        <select id=\"dostDay\">\n            <option value=\"السبت\">السبت (شنبه)</option>\n            <option value=\"الاحد\">الاحد (یکشنبه)</option>\n            <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n            <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n            <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n            <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n            <option value=\"الجمعه\">الجمعه (جمعه)</option>\n        </select>\n    </div>\n    <div class=\"input-group\">\n        <label>👤 اسم شخص:</label>\n        <input type=\"text\" id=\"dostName\" placeholder=\"مثال: رضا\">\n    </div>\n    <div class=\"input-group\">\n        <label>👩 اسم مادر شخص:</label>\n        <input type=\"text\" id=\"dostMother\" placeholder=\"مثال: زینب\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateDost()\">👥 تشخیص رابطه</button>\n    <div class=\"result-box\" id=\"dostResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"dostValue\"></div>\n        <div class=\"result-description\" id=\"dostDescription\"></div>\n    </div>\n</div>", "4": "<div class=\"input-group\">\n    <label>🤒 اسم بیمار:</label>\n    <input type=\"text\" id=\"bimari12Name\" placeholder=\"مثال: اکبر\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر بیمار:</label>\n    <input type=\"text\" id=\"bimari12Mother\" placeholder=\"مثال: خدیجه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز سوال:</label>\n    <select id=\"bimari12Day\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBimari12()\">🔍 تشخیص علت بیماری</button>\n<div class=\"result-box\" id=\"bimari12Result\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bimari12Value\"></div>\n    <div class=\"result-description\" id=\"bimari12Description\"></div>\n</div>", "5": "<div class=\"input-group\">\n    <label>👤 اسم شخص غایب:</label>\n    <input type=\"text\" id=\"ghaebName\" placeholder=\"مثال: کریم\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر غایب:</label>\n    <input type=\"text\" id=\"ghaebMother\" placeholder=\"مثال: بتول\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز رفتن:</label>\n    <select id=\"ghaebDay\">\n        <option value=\"\">انتخاب کنید</option>\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateGhaeb()\">🚶 تشخیص آمدن غایب</button>\n<div class=\"result-box\" id=\"ghaebResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"ghaebValue\"></div>\n    <div class=\"result-description\" id=\"ghaebDescription\"></div>\n</div>", "6": "<div class=\"input-group\">\n    <label>👤 اسم شخص:</label>\n    <input type=\"text\" id=\"bahtName\" placeholder=\"مثال: عباس\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شخص:</label>\n    <input type=\"text\" id=\"bahtMother\" placeholder=\"مثال: نرگس\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBaht()\">👑 محاسبه طالع</button>\n<div class=\"result-box\" id=\"bahtResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bahtValue\"></div>\n    <div class=\"result-description\" id=\"bahtDescription\"></div>\n</div>", "7": "<div class=\"input-group\">\n    <label>🤒 اسم شخص:</label>\n    <input type=\"text\" id=\"bimariName\" placeholder=\"مثال: فرهاد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شخص:</label>\n    <input type=\"text\" id=\"bimariMother\" placeholder=\"مثال: لیلا\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز:</label>\n    <select id=\"bimariDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBimari()\">🔍 تشخیص علت بیماری</button>\n<div class=\"result-box\" id=\"bimariResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bimariValue\"></div>\n    <div class=\"result-description\" id=\"bimariDescription\"></div>\n</div>", "8": "<div class=\"input-group\">\n    <label>👤 اسم طالب:</label>\n    <input type=\"text\" id=\"setareName\" placeholder=\"مثال: امیر\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر طالب:</label>\n    <input type=\"text\" id=\"setareMother\" placeholder=\"مثال: سمیرا\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateSetare()\">🌟 محاسبه ستاره طالع</button>\n<div class=\"result-box\" id=\"setareResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"setareValue\"></div>\n    <div class=\"result-description\" id=\"setareDescription\"></div>\n</div>", "9": "<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('calculator','abjadTabCalc',event)\">محاسبه ابجد</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('calculator','simpleMathTab',event)\">ماشین حساب ساده</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('calculator','advancedMathTab',event)\">ماشین حساب پیشرفته</button>\n</div>\n\n<div class=\"tab-content active\" id=\"abjadTabCalc\">\n    <div class=\"input-group\">\n        <label>🔤 متن یا نام:</label>\n        <input type=\"text\" id=\"abjadText\" placeholder=\"مثال: علی\">\n    </div>\n    <div class=\"input-group\">\n        <label>📋 نوع حساب:</label>\n        <select id=\"abjadType\">\n            <option value=\"kabir\">ابجد کبیر</option>\n            <option value=\"saghir\">ابجد صغیر</option>\n            <option value=\"vasit\">ابجد وسیط</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateAbjadCalc()\">🧮 محاسبه ابجد</button>\n    <div class=\"result-box\" id=\"abjadResult\" style=\"display:none;\">\n        <div class=\"calculation-box\"><div class=\"calculation-step\" id=\"abjadCalc\"></div></div>\n        <div class=\"result-value\" id=\"abjadValue\"></div>\n        <div class=\"result-description\" id=\"abjadDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"simpleMathTab\">\n    <div class=\"input-group\">\n        <label>🔢 عدد اول:</label>\n        <input type=\"number\" id=\"num1\" placeholder=\"مثال: 125\">\n    </div>\n    <div class=\"input-group\">\n        <label>🔢 عدد دوم:</label>\n        <input type=\"number\" id=\"num2\" placeholder=\"مثال: 66\">\n    </div>\n    <div class=\"input-group\">\n        <label>⚙️ عملیات:</label>\n        <select id=\"operation\">\n            <option value=\"+\">جمع (+)</option>\n            <option value=\"-\">تفریق (-)</option>\n            <option value=\"*\">ضرب (×)</option>\n            <option value=\"/\">تقسیم (÷)</option>\n            <option value=\"%\">باقیمانده (%)</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateMath()\">= محاسبه</button>\n    <div class=\"result-box\" id=\"mathResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"mathValue\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"advancedMathTab\">\n    <div class=\"input-group\">\n        <label>🧮 عبارت ریاضی:</label>\n        <textarea id=\"mathExpression\" rows=\"3\" placeholder=\"مثال: 125 + 66 + 33 + 80 + 14\"></textarea>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateAdvancedMath()\">= محاسبه عبارت</button>\n    <div class=\"calculation-box\" id=\"advancedMathSteps\" style=\"display:none;\">\n        <div class=\"calculation-step\" id=\"mathSteps\"></div>\n    </div>\n    <div class=\"result-box\" id=\"advancedMathResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"advancedMathValue\"></div>\n    </div>\n</div>", "10": "<div class=\"input-group\">\n    <label>♂️ اسم مرد:</label>\n    <input type=\"text\" id=\"ezdevajMan\" placeholder=\"مثال: مهدی\">\n</div>\n<div class=\"input-group\">\n    <label>♀️ اسم زن:</label>\n    <input type=\"text\" id=\"ezdevajWoman\" placeholder=\"مثال: زهرا\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateEzdevaj()\">💕 محاسبه عاقبت ازدواج</button>\n<div class=\"result-box\" id=\"ezdevajResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"ezdevajValue\"></div>\n    <div class=\"result-description\" id=\"ezdevajDescription\"></div>\n</div>", "11": "<div class=\"input-group\">\n    <label>👤 نام شخص:</label>\n    <input type=\"text\" id=\"hayranName\" placeholder=\"مثال: احمد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 نام مادر:</label>\n    <input type=\"text\" id=\"hayranMother\" placeholder=\"مثال: فاطمه\">\n</div>\n<div class=\"input-group\">\n    <label>👥 نوع محاسبه:</label>\n    <div class=\"radio-group\">\n        <div class=\"radio-btn active\" data-type=\"adult\" onclick=\"selectType('adult')\">👤 بزرگسال</div>\n        <div class=\"radio-btn\" data-type=\"child\" onclick=\"selectType('child')\">👶 کودک</div>\n    </div>\n</div>\n<div id=\"genderSection\" class=\"input-group\">\n    <label>⚧ جنسیت:</label>\n    <div class=\"radio-group\">\n        <div class=\"radio-btn active\" data-gender=\"male\" onclick=\"selectGender('male')\">♂️ مرد</div>\n        <div class=\"radio-btn\" data-gender=\"female\" onclick=\"selectGender('female')\">♀️ زن</div>\n    </div>\n</div>\n<div id=\"daySection\" class=\"input-group\" style=\"display:none;\">\n    <label>📅 روز هفته:</label>\n    <select id=\"hayranDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateHayran()\">🧮 محاسبه طالع</button>\n<div class=\"result-box\" id=\"hayranResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"hayranNumber\"></div>\n    <div class=\"result-description\" id=\"hayranDescription\"></div>\n</div>", "12": "<div class=\"input-group\">\n    <label>👤 نام طالب:</label>\n    <input type=\"text\" id=\"ramlName\" placeholder=\"مثال: محسن\">\n</div>\n<div class=\"input-group\">\n    <label>👩 نام مادر طالب:</label>\n    <input type=\"text\" id=\"ramlMother\" placeholder=\"مثال: معصومه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز:</label>\n    <select id=\"ramlDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<div class=\"input-group\">\n    <label>🔢 عدد انتخابی (1-1000):</label>\n    <input type=\"number\" id=\"ramlNumber\" placeholder=\"مثال: 123\" min=\"1\" max=\"1000\">\n</div>\n<div class=\"input-group\">\n    <label>❓ انتخاب سوال (1-46):</label>\n    <select id=\"ramlQuestion\"></select>\n</div>\n<div class=\"list-item\" style=\"background: rgba(255,215,0,0.1);\">\n    <strong>ℹ️ منبع:</strong>\n    <span class=\"detail\">رمل امام علی (ع) - ۴۶ سوال کامل با پاسخ‌های اصلی</span>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateRaml()\">✨ گرفتن رمل</button>\n<div class=\"calculation-box\" id=\"ramlCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"ramlStep1\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep2\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep3\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep4\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep5\"></div>\n</div>\n<div class=\"result-box\" id=\"ramlResult\" style=\"display:none;\">\n    <div class=\"result-title\" id=\"ramlQuestionTitle\"></div>\n    <div class=\"result-description\" id=\"ramlAnswer\"></div>\n</div>", "13": "<div class='input-group'><label>نام</label><input id='hamzadName'></div><div class='input-group'><label>نام مادر</label><input id='hamzadMother'></div><div class='input-group'><label>نوع تقویم</label><select id='hamzadCalendar'><option value='shamsi'>شمسی</option><option value='gregorian'>میلادی</option></select></div><div class='input-group'><label>سال</label><input type='number' id='hamzadYear'></div><div class='input-group'><label>ماه</label><input type='number' id='hamzadMonth' min='1' max='12'></div><div class='input-group'><label>روز</label><input type='number' id='hamzadDay' min='1' max='31'></div><button class='calculate-btn' onclick='calculateHamzad()'>محاسبه همزاد قرین</button><div class='result-box' id='hamzadResult'></div>", "14": "", "15": "<div class='input-group'><label>♂️ نام آقا:</label><input type='text' id='sotareManName' placeholder='مثال: محمد'></div>\n<div class='input-group'><label>👩 نام مادر آقا:</label><input type='text' id='sotareManMother' placeholder='مثال: مریم'></div>\n<div class='input-group'><label>♀️ نام خانم:</label><input type='text' id='sotareWomanName' placeholder='مثال: فاطمه'></div>\n<div class='input-group'><label>👩 نام مادر خانم:</label><input type='text' id='sotareWomanMother' placeholder='مثال: بتول'></div>\n<button class='calculate-btn' onclick='calculateSotareChini()'>⭐ محاسبه سازگاری</button><div class='result-box' id='sotareResult' style='display:none'></div>", "16": "<div class='input-group'><label>👤 اسم شخص:</label><input type='text' id='mokelName' placeholder='مثال: علی'></div>\n<button class='calculate-btn' onclick='calculateMokel()'>📿 استخراج موکل</button><div class='result-box' id='mokelResult' style='display:none'></div>", "17": "<div class='input-group'><label>🔢 عدد مورد نظر (۱-۱۰۰۰):</label><input type='number' id='asmaniNumber' placeholder='مثال: 110' min='1' max='1000'></div>\n<button class='calculate-btn' onclick='calculateAsmani()'>🌟 یافتن اسماء الحسنی</button><div class='result-box' id='asmaniResult' style='display:none'></div>", "18": "", "19": "<div class='input-group'><label>روز تولد (شمسی)</label><input type='number' id='marriageDay' placeholder='۱۷' min='1' max='31'></div>\n<div class='input-group'><label>ماه تولد (شمسی)</label><input type='number' id='marriageMonth' placeholder='۰۹' min='1' max='12'></div>\n<div class='input-group'><label>سال تولد (شمسی)</label><input type='number' id='marriageYear' placeholder='۱۳۷۳' min='1200' max='1450'></div>\n<button class='calculate-btn' onclick='calculateMarriageAge()'>آشکار کن ✦</button><div class='result-box' id='marriageAgeResult' style='display:none'></div>"};
+window.ASRAR_MODAL_HTML = {"0":"<div class=\"input-group\">\n    <label>👤 اسم شما:</label>\n    <input type=\"text\" id=\"sababName\" placeholder=\"مثال: محمد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شما:</label>\n    <input type=\"text\" id=\"sababMother\" placeholder=\"مثال: فاطمه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 اسم روز:</label>\n    <select id=\"sababDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateSabab()\">🧮 محاسبه دلیل آینده</button>\n<div class=\"calculation-box\" id=\"sababCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"sababStep1\"></div>\n    <div class=\"calculation-step\" id=\"sababStep2\"></div>\n    <div class=\"calculation-step\" id=\"sababStep3\"></div>\n    <div class=\"calculation-step\" id=\"sababStep4\"></div>\n    <div class=\"calculation-step\" id=\"sababStep5\"></div>\n</div>\n<div class=\"result-box\" id=\"sababResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"sababNumber\"></div>\n    <div class=\"result-description\" id=\"sababDescription\"></div>\n</div>","1":"<div class=\"input-group\">\n    <label>♀️ اسم زن:</label>\n    <input type=\"text\" id=\"womanName\" placeholder=\"مثال: زهرا\">\n</div>\n<div class=\"input-group\">\n    <label>♂️ اسم مرد:</label>\n    <input type=\"text\" id=\"manName\" placeholder=\"مثال: علی\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateMohabbat()\">💓 محاسبه محبت</button>\n<div class=\"calculation-box\" id=\"mohabbatCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"mohabbatStep1\"></div>\n    <div class=\"calculation-step\" id=\"mohabbatStep2\"></div>\n    <div class=\"calculation-step\" id=\"mohabbatStep3\"></div>\n</div>\n<div class=\"result-box\" id=\"mohabbatResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"mohabbatNumber\"></div>\n    <div class=\"result-description\" id=\"mohabbatDescription\"></div>\n</div>","2":"<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('rastegoo','rastegooTab',event)\">راستگویی</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('rastegoo','behboodTab',event)\">تشخیص بهبود بیمار</button>\n</div>\n\n<div class=\"tab-content active\" id=\"rastegooTab\">\n    <div class=\"input-group\">\n        <label>👤 اسم گوینده:</label>\n        <input type=\"text\" id=\"rastegooName\" placeholder=\"مثال: احمد\">\n    </div>\n    <div class=\"input-group\">\n        <label>📅 روز:</label>\n        <select id=\"rastegooDay\">\n            <option value=\"السبت\">السبت (شنبه)</option>\n            <option value=\"الاحد\">الاحد (یکشنبه)</option>\n            <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n            <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n            <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n            <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n            <option value=\"الجمعه\">الجمعه (جمعه)</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateRastegoo()\">💬 تشخیص راستگویی</button>\n    <div class=\"result-box\" id=\"rastegooResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"rastegooValue\"></div>\n        <div class=\"result-description\" id=\"rastegooDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"behboodTab\">\n    <div class=\"input-group\">\n        <label>🤒 اسم بیمار:</label>\n        <input type=\"text\" id=\"behboodName\" placeholder=\"مثال: مریم\">\n    </div>\n    <div class=\"input-group\">\n        <label>👩 اسم مادر بیمار:</label>\n        <input type=\"text\" id=\"behboodMother\" placeholder=\"مثال: سکینه\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateBehbood()\">💓 تشخیص بهبود</button>\n    <div class=\"result-box\" id=\"behboodResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"behboodValue\"></div>\n        <div class=\"result-description\" id=\"behboodDescription\"></div>\n    </div>\n</div>","3":"<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('dostDoshmani','sherkatTab',event)\">شراکت تجاری</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('dostDoshmani','dostTab',event)\">تشخیص دوست/دشمن</button>\n</div>\n\n<div class=\"tab-content active\" id=\"sherkatTab\">\n    <div class=\"input-group\">\n        <label>👨‍💼 اسم شریک اول:</label>\n        <input type=\"text\" id=\"sharik1\" placeholder=\"مثال: حسن\">\n    </div>\n    <div class=\"input-group\">\n        <label>👨‍💼 اسم شریک دوم:</label>\n        <input type=\"text\" id=\"sharik2\" placeholder=\"مثال: حسین\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateSherkat()\">📈 محاسبه شراکت</button>\n    <div class=\"result-box\" id=\"sherkatResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"sherkatValue\"></div>\n        <div class=\"result-description\" id=\"sherkatDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"dostTab\">\n    <div class=\"input-group\">\n        <label>📅 روز:</label>\n        <select id=\"dostDay\">\n            <option value=\"السبت\">السبت (شنبه)</option>\n            <option value=\"الاحد\">الاحد (یکشنبه)</option>\n            <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n            <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n            <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n            <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n            <option value=\"الجمعه\">الجمعه (جمعه)</option>\n        </select>\n    </div>\n    <div class=\"input-group\">\n        <label>👤 اسم شخص:</label>\n        <input type=\"text\" id=\"dostName\" placeholder=\"مثال: رضا\">\n    </div>\n    <div class=\"input-group\">\n        <label>👩 اسم مادر شخص:</label>\n        <input type=\"text\" id=\"dostMother\" placeholder=\"مثال: زینب\">\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateDost()\">👥 تشخیص رابطه</button>\n    <div class=\"result-box\" id=\"dostResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"dostValue\"></div>\n        <div class=\"result-description\" id=\"dostDescription\"></div>\n    </div>\n</div>","4":"<div class=\"input-group\">\n    <label>🤒 اسم بیمار:</label>\n    <input type=\"text\" id=\"bimari12Name\" placeholder=\"مثال: اکبر\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر بیمار:</label>\n    <input type=\"text\" id=\"bimari12Mother\" placeholder=\"مثال: خدیجه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز سوال:</label>\n    <select id=\"bimari12Day\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBimari12()\">🔍 تشخیص علت بیماری</button>\n<div class=\"result-box\" id=\"bimari12Result\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bimari12Value\"></div>\n    <div class=\"result-description\" id=\"bimari12Description\"></div>\n</div>","5":"<div class=\"input-group\">\n    <label>👤 اسم شخص غایب:</label>\n    <input type=\"text\" id=\"ghaebName\" placeholder=\"مثال: کریم\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر غایب:</label>\n    <input type=\"text\" id=\"ghaebMother\" placeholder=\"مثال: بتول\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز رفتن:</label>\n    <select id=\"ghaebDay\">\n        <option value=\"\">انتخاب کنید</option>\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateGhaeb()\">🚶 تشخیص آمدن غایب</button>\n<div class=\"result-box\" id=\"ghaebResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"ghaebValue\"></div>\n    <div class=\"result-description\" id=\"ghaebDescription\"></div>\n</div>","6":"<div class=\"input-group\">\n    <label>👤 اسم شخص:</label>\n    <input type=\"text\" id=\"bahtName\" placeholder=\"مثال: عباس\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شخص:</label>\n    <input type=\"text\" id=\"bahtMother\" placeholder=\"مثال: نرگس\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBaht()\">👑 محاسبه طالع</button>\n<div class=\"result-box\" id=\"bahtResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bahtValue\"></div>\n    <div class=\"result-description\" id=\"bahtDescription\"></div>\n</div>","7":"<div class=\"input-group\">\n    <label>🤒 اسم شخص:</label>\n    <input type=\"text\" id=\"bimariName\" placeholder=\"مثال: فرهاد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر شخص:</label>\n    <input type=\"text\" id=\"bimariMother\" placeholder=\"مثال: لیلا\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز:</label>\n    <select id=\"bimariDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateBimari()\">🔍 تشخیص علت بیماری</button>\n<div class=\"result-box\" id=\"bimariResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"bimariValue\"></div>\n    <div class=\"result-description\" id=\"bimariDescription\"></div>\n</div>","8":"<div class=\"input-group\">\n    <label>👤 اسم طالب:</label>\n    <input type=\"text\" id=\"setareName\" placeholder=\"مثال: امیر\">\n</div>\n<div class=\"input-group\">\n    <label>👩 اسم مادر طالب:</label>\n    <input type=\"text\" id=\"setareMother\" placeholder=\"مثال: سمیرا\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateSetare()\">🌟 محاسبه ستاره طالع</button>\n<div class=\"result-box\" id=\"setareResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"setareValue\"></div>\n    <div class=\"result-description\" id=\"setareDescription\"></div>\n</div>","9":"<div class=\"tab-buttons\">\n    <button class=\"tab-btn active\" onclick=\"changeTab('calculator','abjadTabCalc',event)\">محاسبه ابجد</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('calculator','simpleMathTab',event)\">ماشین حساب ساده</button>\n    <button class=\"tab-btn\" onclick=\"changeTab('calculator','advancedMathTab',event)\">ماشین حساب پیشرفته</button>\n</div>\n\n<div class=\"tab-content active\" id=\"abjadTabCalc\">\n    <div class=\"input-group\">\n        <label>🔤 متن یا نام:</label>\n        <input type=\"text\" id=\"abjadText\" placeholder=\"مثال: علی\">\n    </div>\n    <div class=\"input-group\">\n        <label>📋 نوع حساب:</label>\n        <select id=\"abjadType\">\n            <option value=\"kabir\">ابجد کبیر</option>\n            <option value=\"saghir\">ابجد صغیر</option>\n            <option value=\"vasit\">ابجد وسیط</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateAbjadCalc()\">🧮 محاسبه ابجد</button>\n    <div class=\"result-box\" id=\"abjadResult\" style=\"display:none;\">\n        <div class=\"calculation-box\"><div class=\"calculation-step\" id=\"abjadCalc\"></div></div>\n        <div class=\"result-value\" id=\"abjadValue\"></div>\n        <div class=\"result-description\" id=\"abjadDescription\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"simpleMathTab\">\n    <div class=\"input-group\">\n        <label>🔢 عدد اول:</label>\n        <input type=\"number\" id=\"num1\" placeholder=\"مثال: 125\">\n    </div>\n    <div class=\"input-group\">\n        <label>🔢 عدد دوم:</label>\n        <input type=\"number\" id=\"num2\" placeholder=\"مثال: 66\">\n    </div>\n    <div class=\"input-group\">\n        <label>⚙️ عملیات:</label>\n        <select id=\"operation\">\n            <option value=\"+\">جمع (+)</option>\n            <option value=\"-\">تفریق (-)</option>\n            <option value=\"*\">ضرب (×)</option>\n            <option value=\"/\">تقسیم (÷)</option>\n            <option value=\"%\">باقیمانده (%)</option>\n        </select>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateMath()\">= محاسبه</button>\n    <div class=\"result-box\" id=\"mathResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"mathValue\"></div>\n    </div>\n</div>\n\n<div class=\"tab-content\" id=\"advancedMathTab\">\n    <div class=\"input-group\">\n        <label>🧮 عبارت ریاضی:</label>\n        <textarea id=\"mathExpression\" rows=\"3\" placeholder=\"مثال: 125 + 66 + 33 + 80 + 14\"></textarea>\n    </div>\n    <button class=\"calculate-btn\" onclick=\"calculateAdvancedMath()\">= محاسبه عبارت</button>\n    <div class=\"calculation-box\" id=\"advancedMathSteps\" style=\"display:none;\">\n        <div class=\"calculation-step\" id=\"mathSteps\"></div>\n    </div>\n    <div class=\"result-box\" id=\"advancedMathResult\" style=\"display:none;\">\n        <div class=\"result-value\" id=\"advancedMathValue\"></div>\n    </div>\n</div>","10":"<div class=\"input-group\">\n    <label>♂️ اسم مرد:</label>\n    <input type=\"text\" id=\"ezdevajMan\" placeholder=\"مثال: مهدی\">\n</div>\n<div class=\"input-group\">\n    <label>♀️ اسم زن:</label>\n    <input type=\"text\" id=\"ezdevajWoman\" placeholder=\"مثال: زهرا\">\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateEzdevaj()\">💕 محاسبه عاقبت ازدواج</button>\n<div class=\"result-box\" id=\"ezdevajResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"ezdevajValue\"></div>\n    <div class=\"result-description\" id=\"ezdevajDescription\"></div>\n</div>","11":"<div class=\"input-group\">\n    <label>👤 نام شخص:</label>\n    <input type=\"text\" id=\"hayranName\" placeholder=\"مثال: احمد\">\n</div>\n<div class=\"input-group\">\n    <label>👩 نام مادر:</label>\n    <input type=\"text\" id=\"hayranMother\" placeholder=\"مثال: فاطمه\">\n</div>\n<div class=\"input-group\">\n    <label>👥 نوع محاسبه:</label>\n    <div class=\"radio-group\">\n        <div class=\"radio-btn active\" data-type=\"adult\" onclick=\"selectType('adult')\">👤 بزرگسال</div>\n        <div class=\"radio-btn\" data-type=\"child\" onclick=\"selectType('child')\">👶 کودک</div>\n    </div>\n</div>\n<div id=\"genderSection\" class=\"input-group\">\n    <label>⚧ جنسیت:</label>\n    <div class=\"radio-group\">\n        <div class=\"radio-btn active\" data-gender=\"male\" onclick=\"selectGender('male')\">♂️ مرد</div>\n        <div class=\"radio-btn\" data-gender=\"female\" onclick=\"selectGender('female')\">♀️ زن</div>\n    </div>\n</div>\n<div id=\"daySection\" class=\"input-group\" style=\"display:none;\">\n    <label>📅 روز هفته:</label>\n    <select id=\"hayranDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateHayran()\">🧮 محاسبه طالع</button>\n<div class=\"result-box\" id=\"hayranResult\" style=\"display:none;\">\n    <div class=\"result-value\" id=\"hayranNumber\"></div>\n    <div class=\"result-description\" id=\"hayranDescription\"></div>\n</div>","12":"<div class=\"input-group\">\n    <label>👤 نام طالب:</label>\n    <input type=\"text\" id=\"ramlName\" placeholder=\"مثال: محسن\">\n</div>\n<div class=\"input-group\">\n    <label>👩 نام مادر طالب:</label>\n    <input type=\"text\" id=\"ramlMother\" placeholder=\"مثال: معصومه\">\n</div>\n<div class=\"input-group\">\n    <label>📅 روز:</label>\n    <select id=\"ramlDay\">\n        <option value=\"السبت\">السبت (شنبه)</option>\n        <option value=\"الاحد\">الاحد (یکشنبه)</option>\n        <option value=\"الاثنین\">الاثنین (دوشنبه)</option>\n        <option value=\"الثلاث\">الثلاث (سه‌شنبه)</option>\n        <option value=\"الاربعا\">الاربعا (چهارشنبه)</option>\n        <option value=\"الخمیس\">الخمیس (پنجشنبه)</option>\n        <option value=\"الجمعه\">الجمعه (جمعه)</option>\n    </select>\n</div>\n<div class=\"input-group\">\n    <label>🔢 عدد انتخابی (1-1000):</label>\n    <input type=\"number\" id=\"ramlNumber\" placeholder=\"مثال: 123\" min=\"1\" max=\"1000\">\n</div>\n<div class=\"input-group\">\n    <label>❓ انتخاب سوال (1-46):</label>\n    <select id=\"ramlQuestion\"></select>\n</div>\n<div class=\"list-item\" style=\"background: rgba(255,215,0,0.1);\">\n    <strong>ℹ️ منبع:</strong>\n    <span class=\"detail\">رمل امام علی (ع) - ۴۶ سوال کامل با پاسخ‌های اصلی</span>\n</div>\n<button class=\"calculate-btn\" onclick=\"calculateRaml()\">✨ گرفتن رمل</button>\n<div class=\"calculation-box\" id=\"ramlCalcSteps\" style=\"display:none;\">\n    <div class=\"calculation-step\" id=\"ramlStep1\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep2\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep3\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep4\"></div>\n    <div class=\"calculation-step\" id=\"ramlStep5\"></div>\n</div>\n<div class=\"result-box\" id=\"ramlResult\" style=\"display:none;\">\n    <div class=\"result-title\" id=\"ramlQuestionTitle\"></div>\n    <div class=\"result-description\" id=\"ramlAnswer\"></div>\n</div>","13":"<div class='input-group'><label>نام</label><input id='hamzadName'></div><div class='input-group'><label>نام مادر</label><input id='hamzadMother'></div><div class='input-group'><label>نوع تقویم</label><select id='hamzadCalendar'><option value='shamsi'>شمسی</option><option value='gregorian'>میلادی</option></select></div><div class='input-group'><label>سال</label><input type='number' id='hamzadYear'></div><div class='input-group'><label>ماه</label><input type='number' id='hamzadMonth' min='1' max='12'></div><div class='input-group'><label>روز</label><input type='number' id='hamzadDay' min='1' max='31'></div><button class='calculate-btn' onclick='calculateHamzad()'>محاسبه همزاد قرین</button><div class='result-box' id='hamzadResult'></div>","14":"","15":"<div class='input-group'><label>♂️ نام آقا:</label><input type='text' id='sotareManName' placeholder='مثال: محمد'></div>\n<div class='input-group'><label>👩 نام مادر آقا:</label><input type='text' id='sotareManMother' placeholder='مثال: مریم'></div>\n<div class='input-group'><label>♀️ نام خانم:</label><input type='text' id='sotareWomanName' placeholder='مثال: فاطمه'></div>\n<div class='input-group'><label>👩 نام مادر خانم:</label><input type='text' id='sotareWomanMother' placeholder='مثال: بتول'></div>\n<button class='calculate-btn' onclick='calculateSotareChini()'>⭐ محاسبه سازگاری</button><div class='result-box' id='sotareResult' style='display:none'></div>","16":"<div class='input-group'><label>👤 اسم شخص:</label><input type='text' id='mokelName' placeholder='مثال: علی'></div>\n<button class='calculate-btn' onclick='calculateMokel()'>📿 استخراج موکل</button><div class='result-box' id='mokelResult' style='display:none'></div>","17":"<div class='input-group'><label>🔢 عدد مورد نظر (۱-۱۰۰۰):</label><input type='number' id='asmaniNumber' placeholder='مثال: 110' min='1' max='1000'></div>\n<button class='calculate-btn' onclick='calculateAsmani()'>🌟 یافتن اسماء الحسنی</button><div class='result-box' id='asmaniResult' style='display:none'></div>","18":"","19":"<div class=\"input-group\"><label>روز تولد (شمسی)</label><input type=\"number\" id=\"marriageDay\" placeholder=\"۱۷\" min=\"1\" max=\"31\"></div>\n<div class=\"input-group\"><label>ماه تولد (شمسی)</label><input type=\"number\" id=\"marriageMonth\" placeholder=\"۰۹\" min=\"1\" max=\"12\"></div>\n<div class=\"input-group\"><label>سال تولد (شمسی)</label><input type=\"number\" id=\"marriageYear\" placeholder=\"۱۳۷۳\" min=\"1200\" max=\"1450\"></div>\n<button class=\"calculate-btn\" onclick=\"calculateMarriageAge()\">آشکار کن ✦</button>\n<div class=\"result-box\" id=\"marriageAgeResult\" style=\"display:none\">\n <div class=\"result-value\" id=\"marriageAgeValue\"></div>\n <div class=\"result-description\" id=\"marriageAgeDescription\"></div>\n <div class=\"result-description\" id=\"marriageAgeAdvice\"></div>\n <div id=\"marriageThreeResult\" style=\"display:none\">\n  <div class=\"marriage-three-caption\"></div>\n  <span id=\"marriageOutYears\"></span>\n  <span id=\"marriageOutMonths\"></span>\n  <span id=\"marriageOutDays\"></span>\n </div>\n</div>"};
 
 window.ASRAR_MODAL_HTML['20'] = `<div class="input-group"><label>♂️ نام آقا:</label><input id="marSepMan" type="text" placeholder="مثال: حسان"></div>
 <div class="input-group"><label>👩 نام مادر آقا:</label><input id="marSepManMother" type="text" placeholder="مثال: مریم"></div>
@@ -207,41 +208,41 @@ window.ASRAR_MODAL_HTML['20'] = `<div class="input-group"><label>♂️ نام �
  window.ASRAR_MODAL_HTML={}; orderedHtml.forEach((v,i)=>window.ASRAR_MODAL_HTML[String(i)]=v||'');
 })();
 const abjadKabir = {
-    'ا':1,'آ':1,'أ':1,'إ':1,'ب':2,'ج':3,'د':4,'ه':5,'ة':5,
-    'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ي':10,'ئ':10,'ى':10,
-    'ک':20,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,
-    'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,
-    'ذ':700,'ض':800,'ظ':900,'غ':1000
-};
+            'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ئ':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ه':5,'ة':5,
+            'و':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ي':10,'ئ':10,'ى':10,
+            'ک':20,'ك':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,
+            'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,
+            'ذ':700,'ض':800,'ظ':900,'غ':1000
+        };
 
 const abjadSaghir = {
-    'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,
-    'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,
-    'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,
-    'ذ':700,'ض':800,'ظ':900,'غ':1000
-};
+            'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,
+            'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,
+            'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,
+            'ذ':700,'ض':800,'ظ':900,'غ':1000,'پ':2,'چ':3,'ژ':7,'گ':20
+        };
 
 const abjadVasit = {
-    'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,
-    'ی':10,'ک':11,'ل':12,'م':13,'ن':14,'س':15,'ع':16,'ف':17,
-    'ص':18,'ق':19,'ر':20,'ش':21,'ت':22,'ث':23,'خ':24,'ذ':25,
-    'ض':26,'ظ':27,'غ':28
-};
+            'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,
+            'ی':10,'ک':11,'ل':12,'م':13,'ن':14,'س':15,'ع':16,'ف':17,
+            'ص':18,'ق':19,'ر':20,'ش':21,'ت':22,'ث':23,'خ':24,'ذ':25,
+            'ض':26,'ظ':27,'غ':28,'پ':2,'چ':3,'ژ':7,'گ':11
+        };
 
 const abjadSpecial = {
-    'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'ز':6,'ح':7,'ط':8,'ی':9,
-    'ک':10,'ل':8,'م':6,'ن':2,'س':0,'ع':10,'ف':8,'ص':6,
-    'ق':4,'ر':8,'ش':0,'ت':4,'ث':8,'خ':0,'ذ':0,'ض':8,
-    'ظ':0,'غ':4
-};
+            'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'ز':6,'ح':7,'ط':8,'ی':9,
+            'ک':10,'ل':8,'م':6,'ن':2,'س':0,'ع':10,'ف':8,'ص':6,
+            'ق':4,'ر':8,'ش':0,'ت':4,'ث':8,'خ':0,'ذ':0,'ض':8,
+            'ظ':0,'غ':4,'پ':2,'چ':3,'ژ':6,'گ':10
+        };
 
 const hejaiLetters = {
-    'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ئ':1,'ب':2,'ت':3,'ث':4,
-    'ج':5,'ح':6,'خ':7,'د':8,'ذ':9,'ر':10,'ز':11,'س':12,
-    'ش':13,'ص':14,'ض':15,'ط':16,'ظ':17,'ع':18,'غ':19,'ف':20,
-    'ق':21,'ك':22,'ک':22,'ل':23,'م':24,'ن':25,'ه':26,'ة':26,
-    'و':27,'ى':28,'ی':28
-};
+            'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ئ':1,'ب':2,'ت':3,'ث':4,
+            'ج':5,'ح':6,'خ':7,'د':8,'ذ':9,'ر':10,'ز':11,'س':12,
+            'ش':13,'ص':14,'ض':15,'ط':16,'ظ':17,'ع':18,'غ':19,'ف':20,
+            'ق':21,'ك':22,'ک':22,'گ':22,'ل':23,'م':24,'ن':25,'ه':26,'ة':26,
+            'و':27,'ى':28,'ی':28,'ي':28,'پ':2,'چ':5,'ژ':11
+        };
 
 
 const ramlQuestionsPart1 = [
@@ -297,216 +298,242 @@ const ramlQuestionsPart2 = [
 ];
 
 // ترکیب نهایی:
-const ramlQuestions = [...ramlQuestionsPart1, ...ramlQuestionsPart2];function calculateSabab() {
-    var name = document.getElementById('sababName').value.trim();
-    var mother = document.getElementById('sababMother').value.trim();
-    var day = document.getElementById('sababDay').value;
-    if (!name || !mother) { showNotification('لطفاً تمام فیلدها را پر کنید', 'error'); return; }
-    var nv = calculateAbjad(name, 'kabir');
-    var mv = calculateAbjad(mother, 'kabir');
-    var dv = calculateAbjad(day, 'kabir');
-    var total = nv + mv + dv;
-    var result = reduceByX(total, 7);
-    var results = {
-        1: 'برای مصلحت خاص (مربوط به یک هدف و نیت ویژه)',
-        2: 'برای فکر فاسد (ناشی از تفکرات نادرست و منفی)',
-        3: 'برای دزدی (مربوط به مال و اموال دیگران)',
-        4: 'برای انجام کار خیر (نیت نیک و رفتار پسندیده)',
-        5: 'برای انجام کار شر (عمل ناپسند و آسیب‌رسان)',
-        6: 'به خاطر فساد بین زنان (ناشی از اختلافات و مشکلات میان زنان)',
-        7: 'برای محبت (برآمده از عشق و علاقه قلبی)'
-    };
-    document.getElementById('sababCalcSteps').style.display = 'block';
-    setElementText('step1', 'ابجد "' + name + '" = ' + nv);
-    setElementText('step2', 'ابجد مادر "' + mother + '" = ' + mv);
-    setElementText('step3', 'ابجد روز "' + day + '" = ' + dv);
-    setElementText('step4', 'جمع کل = ' + nv + ' + ' + mv + ' + ' + dv + ' = ' + total);
-    setElementText('step5', 'حاصل ۷-۷ = ' + result);
-    setElementText('sababNumber', 'عدد ' + result);
-    setElementText('sababDescription', results[result] || '');
-    document.getElementById('sababResult').style.display = 'block';
-    showNotification('محاسبه سبب القادم با موفقیت انجام شد');
-}
-function calculateMohabbat() {
-    var w = document.getElementById('womanName').value.trim();
-    var m = document.getElementById('manName').value.trim();
-    if (!w || !m) { showNotification('لطفاً هر دو اسم را وارد کنید', 'error'); return; }
-    var wv = calculateAbjad(w, 'kabir');
-    var mv = calculateAbjad(m, 'kabir');
-    var result = reduceByX(wv + mv, 3);
-    var results = {
-        1: 'زن، مرد را دوست دارد (علاقه قلبی و صمیمیت وجود دارد)',
-        2: 'زن، مرد را دوست ندارد (بهتر است انتظارات خود را تعدیل کنید)',
-        3: 'وضعیت بین دوست داشتن و نداشتن است (نیاز به زمان و شناخت بیشتر دارد)'
-    };
-    document.getElementById('mohabbatCalcSteps').style.display = 'block';
-    setElementText('mohabbatStep1', 'ابجد زن "' + w + '" = ' + wv);
-    setElementText('mohabbatStep2', 'ابجد مرد "' + m + '" = ' + mv);
-    setElementText('mohabbatStep3', 'حاصل ۳-۳ = ' + result);
-    setElementText('mohabbatNumber', 'عدد ' + result);
-    setElementText('mohabbatDescription', results[result] || '');
-    document.getElementById('mohabbatResult').style.display = 'block';
-    showNotification('محاسبه محبت زن به مرد با موفقیت انجام شد');
-}
-function calculateRastegoo() {
-    var name = document.getElementById('rastegooName').value.trim();
-    var day = document.getElementById('rastegooDay').value;
-    if (!name) { showNotification('لطفاً اسم گوینده را وارد کنید', 'error'); return; }
-    var isTruthful = (calculateAbjad(name, 'kabir') + calculateAbjad(day, 'kabir')) % 2 === 1;
-    setElementText('rastegooValue', isTruthful ? 'گوینده راستگو است' : 'گوینده دروغگو است');
-    setElementText('rastegooDescription', isTruthful
-        ? 'این شخص حقیقت را می‌گوید و قابل اعتماد است.'
-        : 'گفته‌های این شخص نیاز به بررسی بیشتر دارد.');
-    document.getElementById('rastegooResult').style.display = 'block';
-    showNotification('تشخیص راستگویی انجام شد');
-}
-function calculateBehbood() {
-    var name = document.getElementById('behboodName').value.trim();
-    var mother = document.getElementById('behboodMother').value.trim();
-    if (!name || !mother) { showNotification('لطفاً تمام فیلدها را پر کنید', 'error'); return; }
-    var willRecover = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 12) % 2 === 1;
-    setElementText('behboodValue', willRecover ? 'بیمار بهبود می‌یابد' : 'بیمار بهبود نمی‌یابد');
-    setElementText('behboodDescription', willRecover
-        ? 'به اذن خداوند، بیمار شفا خواهد یافت.'
-        : 'نیاز به مراقبت و درمان بیشتر دارد.');
-    document.getElementById('behboodResult').style.display = 'block';
-    showNotification('تشخیص بهبود بیمار انجام شد');
-}
-function calculateSherkat() {
-    var s1 = document.getElementById('sharik1').value.trim();
-    var s2 = document.getElementById('sharik2').value.trim();
-    if (!s1 || !s2) { showNotification('لطفاً اسم هر دو شریک را وارد کنید', 'error'); return; }
-    var result = calculateRemainder(calculateAbjad(s1, 'kabir') + calculateAbjad(s2, 'kabir'), 3);
-    var results = {
-        1: 'سودی نخواهد بود',
-        2: 'به تدریج پیشرفت خواهد کرد',
-        3: 'خیر، برکت و تداوم دارد'
-    };
-    setElementText('sherkatValue', 'عدد ' + result);
-    setElementText('sherkatDescription', results[result] || '');
-    document.getElementById('sherkatResult').style.display = 'block';
-    showNotification('محاسبه شراکت تجاری انجام شد');
-}
-function calculateDost() {
-    var day = document.getElementById('dostDay').value;
-    var name = document.getElementById('dostName').value.trim();
-    var mother = document.getElementById('dostMother').value.trim();
-    if (!day || !name || !mother) { showNotification('لطفاً تمام فیلدها را پر کنید', 'error'); return; }
-    var result = reduceByX(calculateAbjad(day, 'kabir') + calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 4);
-    var results = {
-        1: 'دشمن تو است',
-        2: 'دوست تو است',
-        3: 'در ظاهر دوست تو است',
-        4: 'هیچ خیری برای تو در او نیست'
-    };
-    setElementText('dostValue', 'عدد ' + result);
-    setElementText('dostDescription', results[result] || '');
-    document.getElementById('dostResult').style.display = 'block';
-    showNotification('تشخیص دوست/دشمن انجام شد');
-}
-function calculateBimari12() {
-    var name = document.getElementById('bimari12Name').value.trim();
-    var mother = document.getElementById('bimari12Mother').value.trim();
-    var day = document.getElementById('bimari12Day').value;
-    if (!name || !mother || !day) { showNotification('لطفاً تمام فیلدها را پر کنید', 'error'); return; }
-    var result = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir') + calculateAbjad(day, 'kabir'), 12);
-    var results = {
-        1: 'از سحر و جن است',
-        2: 'از چشم (نظر) زن است',
-        3: 'از بیماری علاج‌ناپذیر است',
-        4: 'از چشم (نظر) مرد است',
-        5: 'از قرین (همنشین) مذکر است',
-        6: 'از باد طبیعی است یا باد اجنه یا نفخ است',
-        7: 'از عارضه زمینی است',
-        8: 'از تغییر خون است',
-        9: 'از صفرا است',
-        10: 'از سحر انسانی است',
-        11: 'از قرین مؤنث است',
-        12: 'از غم و اندوه است'
-    };
-    setElementText('bimari12Value', 'عدد ' + result);
-    setElementText('bimari12Description', results[result] || '');
-    document.getElementById('bimari12Result').style.display = 'block';
-    showNotification('تشخیص علت بیماری انجام شد');
-}
-function calculateGhaeb() {
-    var name = document.getElementById('ghaebName').value.trim();
-    var mother = document.getElementById('ghaebMother').value.trim();
-    var day = document.getElementById('ghaebDay').value;
-    if (!name || !mother) { showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error'); return; }
-    var result = reduceByX(calculateAbjad(name, 'special') + calculateAbjad(mother, 'special') + (day ? calculateAbjad(day, 'special') : 0), 4);
-    var results = {
-        1: 'زود می‌آید',
-        2: 'توقف می‌کند (معطل می‌شود)',
-        3: 'می‌ماند و بازنمی‌گردد',
-        4: 'دیر می‌آید'
-    };
-    setElementText('ghaebValue', 'عدد ' + result);
-    setElementText('ghaebDescription', results[result] || '');
-    document.getElementById('ghaebResult').style.display = 'block';
-    showNotification('تشخیص آمدن غایب انجام شد');
-}
-function calculateBaht() {
-    var name = document.getElementById('bahtName').value.trim();
-    var mother = document.getElementById('bahtMother').value.trim();
-    if (!name || !mother) { showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error'); return; }
-    var r = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 4);
-    var results = {
-        1: 'طالع اشرافی - این فرد می‌تواند در طبقه‌ای از اجتماع قرار گیرد که مرفه و ثروتمندند',
-        2: 'طالع حادثه‌ساز - این افراد تیرانداز هستند',
-        3: 'طالع کم‌درآمد - این طبقه‌ای است که افراد به سختی امرار معاش می‌کنند',
-        4: 'طالع عرفانی - این افراد به مسائل معنوی علاقه زیادی دارند'
-    };
-    setElementText('bahtValue', 'عدد ' + r);
-    setElementText('bahtDescription', results[r] || '');
-    document.getElementById('bahtResult').style.display = 'block';
-    showNotification('محاسبه بخت و اقبال انجام شد');
-}
-function calculateBimari() {
-    var name = document.getElementById('bimariName').value.trim();
-    var mother = document.getElementById('bimariMother').value.trim();
-    var day = document.getElementById('bimariDay').value;
-    if (!name || !mother || !day) { showNotification('لطفاً تمام فیلدها را پر کنید', 'error'); return; }
-    var result = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir') + calculateAbjad(day, 'kabir'), 7);
-    var results = {
-        1: 'علت بیماری از جن و موجودات ماورایی است',
-        2: 'بیماری از هوای آلوده یا تغییرات آب و هوایی ناشی شده است',
-        3: 'بیماری ممکن است از سحر یا چشم زخم باشد',
-        4: 'بیماری از چشم زخم یا حسادت دیگران است',
-        5: 'بیماری مربوط به خون یا گردش خون است',
-        6: 'بیماری از سودا یا افسردگی است',
-        7: 'بیماری از صفرا یا مشکلات گوارشی است'
-    };
-    setElementText('bimariValue', 'عدد ' + result);
-    setElementText('bimariDescription', results[result] || '');
-    document.getElementById('bimariResult').style.display = 'block';
-    showNotification('تشخیص علت بیماری انجام شد');
-}
-function calculateSetare() {
-    var name = document.getElementById('setareName').value.trim();
-    var mother = document.getElementById('setareMother').value.trim();
-    if (!name || !mother) { showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error'); return; }
-    var stars = [
-        { star: 'برج جدی', taleh: 'مریخ', nature: 'آتشی' },
-        { star: 'برج ثور', taleh: 'زهره', nature: 'خاکی' },
-        { star: 'برج جوزا', taleh: 'عطارد', nature: 'هوایی' },
-        { star: 'برج سرطان', taleh: 'ماه', nature: 'آبی' },
-        { star: 'برج اسد', taleh: 'خورشید', nature: 'آتشی' },
-        { star: 'برج سنبله', taleh: 'عطارد', nature: 'خاکی' },
-        { star: 'برج میزان', taleh: 'زهره', nature: 'هوایی' },
-        { star: 'برج عقرب', taleh: 'مریخ', nature: 'آبی' },
-        { star: 'برج قوس', taleh: 'مشتری', nature: 'آتشی' },
-        { star: 'برج جدی', taleh: 'زحل', nature: 'خاکی' },
-        { star: 'برج دلو', taleh: 'عطارد', nature: 'هوایی' },
-        { star: 'برج حوت', taleh: 'مشتری', nature: 'آبی' }
-    ];
-    var r = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 12);
-    var st = stars[r - 1];
-    setElementText('setareValue', 'عدد ' + r);
-    setElementText('setareDescription', 'برج: ' + st.star + ' - طالع: ' + st.taleh + ' - طبیعت: ' + st.nature);
-    document.getElementById('setareResult').style.display = 'block';
-    showNotification('محاسبه ستاره طالع انجام شد');
-}
+const ramlQuestions = [...ramlQuestionsPart1, ...ramlQuestionsPart2];window.calculateSabab = function calculateSabab() {
+            var name = document.getElementById('sababName').value.trim();
+            var mother = document.getElementById('sababMother').value.trim();
+            var day = document.getElementById('sababDay').value;
+            if (!name || !mother) {
+                showNotification('لطفاً تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            var nv = calculateAbjad(name, 'kabir');
+            var mv = calculateAbjad(mother, 'kabir');
+            var dv = calculateAbjad(day, 'kabir');
+            var total = nv + mv + dv;
+            var result = reduceByX(total, 7);
+            var results = {
+                1: 'برای مصلحت خاص (مربوط به یک هدف و نیت ویژه)',
+                2: 'برای فکر فاسد (ناشی از تفکرات نادرست و منفی)',
+                3: 'برای دزدی (مربوط به مال و اموال دیگران)',
+                4: 'برای انجام کار خیر (نیت نیک و رفتار پسندیده)',
+                5: 'برای انجام کار شر (عمل ناپسند و آسیب‌رسان)',
+                6: 'به خاطر فساد بین زنان (ناشی از اختلافات و مشکلات میان زنان)',
+                7: 'برای محبت (برآمده از عشق و علاقه قلبی)'
+            };
+            var steps = document.getElementById('sababCalcSteps');
+            if (steps) {
+                steps.style.display = 'none'; // محاسبات پنهان از کاربر
+                setElementText('sababStep1', 'ابجد «' + name + '» = ' + nv);
+                setElementText('sababStep2', 'ابجد مادر «' + mother + '» = ' + mv);
+                setElementText('sababStep3', 'ابجد روز «' + day + '» = ' + dv);
+                setElementText('sababStep4', 'جمع کل = ' + nv + ' + ' + mv + ' + ' + dv + ' = ' + total);
+                setElementText('sababStep5', 'حاصل ۷–۷ = ' + result);
+            }
+            var __n=document.getElementById('sababNumber'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('sababDescription', results[result] || '');
+            document.getElementById('sababResult').style.display = 'block';
+            showNotification('محاسبه سبب القادم با موفقیت انجام شد');
+        };
+window.calculateMohabbat = function calculateMohabbat() {
+            var w = document.getElementById('womanName').value.trim();
+            var m = document.getElementById('manName').value.trim();
+            if (!w || !m) {
+                showNotification('لطفاً هر دو اسم را وارد کنید', 'error');
+                return;
+            }
+            var wv = calculateAbjad(w, 'kabir');
+            var mv = calculateAbjad(m, 'kabir');
+            var result = reduceByX(wv + mv, 3);
+            var results = {
+                1: 'زن، مرد را دوست دارد (علاقه قلبی و صمیمیت وجود دارد)',
+                2: 'زن، مرد را دوست ندارد (بهتر است انتظارات خود را تعدیل کنید)',
+                3: 'وضعیت بین دوست داشتن و نداشتن است (نیاز به زمان و شناخت بیشتر دارد)'
+            };
+            var steps = document.getElementById('mohabbatCalcSteps');
+            if (steps) {
+                steps.style.display = 'none'; // محاسبات پنهان از کاربر
+                setElementText('mohabbatStep1', 'ابجد زن «' + w + '» = ' + wv);
+                setElementText('mohabbatStep2', 'ابجد مرد «' + m + '» = ' + mv);
+                setElementText('mohabbatStep3', 'حاصل ۳–۳ = ' + result);
+            }
+            var __n=document.getElementById('mohabbatNumber'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('mohabbatDescription', results[result] || '');
+            document.getElementById('mohabbatResult').style.display = 'block';
+            showNotification('محاسبه محبت زن به مرد با موفقیت انجام شد');
+        };
+window.calculateRastegoo = function calculateRastegoo() {
+            var name = document.getElementById('rastegooName').value.trim();
+            var day = document.getElementById('rastegooDay').value;
+            if (!name) {
+                showNotification('لطفاً اسم گوینده را وارد کنید', 'error');
+                return;
+            }
+            var isTruthful = (calculateAbjad(name, 'kabir') + calculateAbjad(day, 'kabir')) % 2 === 1;
+            setElementText('rastegooValue', isTruthful ? 'گوینده راستگو است' : 'گوینده دروغگو است');
+            setElementText('rastegooDescription', isTruthful ?
+                'این شخص حقیقت را می‌گوید و قابل اعتماد است.' :
+                'گفته‌های این شخص نیاز به بررسی بیشتر دارد.');
+            document.getElementById('rastegooResult').style.display = 'block';
+            showNotification('تشخیص راستگویی انجام شد');
+        };
+window.calculateBehbood = function calculateBehbood() {
+            var name = document.getElementById('behboodName').value.trim();
+            var mother = document.getElementById('behboodMother').value.trim();
+            if (!name || !mother) {
+                showNotification('لطفاً تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            var willRecover = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 12) % 2 === 1;
+            setElementText('behboodValue', willRecover ? 'بیمار بهبود می‌یابد' : 'بیمار بهبود نمی‌یابد');
+            setElementText('behboodDescription', willRecover ?
+                'به اذن خداوند، بیمار شفا خواهد یافت.' :
+                'نیاز به مراقبت و درمان بیشتر دارد.');
+            document.getElementById('behboodResult').style.display = 'block';
+            showNotification('تشخیص بهبود بیمار انجام شد');
+        };
+window.calculateSherkat = function calculateSherkat() {
+            var s1 = document.getElementById('sharik1').value.trim();
+            var s2 = document.getElementById('sharik2').value.trim();
+            if (!s1 || !s2) {
+                showNotification('لطفاً اسم هر دو شریک را وارد کنید', 'error');
+                return;
+            }
+            var result = calculateRemainder(calculateAbjad(s1, 'kabir') + calculateAbjad(s2, 'kabir'), 3);
+            var results = { 1: 'سودی نخواهد بود', 2: 'به تدریج پیشرفت خواهد کرد', 3: 'خیر، برکت و تداوم دارد' };
+            var __n=document.getElementById('sherkatValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('sherkatDescription', results[result] || '');
+            document.getElementById('sherkatResult').style.display = 'block';
+            showNotification('محاسبه شراکت تجاری انجام شد');
+        };
+window.calculateDost = function calculateDost() {
+            var day = document.getElementById('dostDay').value;
+            var name = document.getElementById('dostName').value.trim();
+            var mother = document.getElementById('dostMother').value.trim();
+            if (!day || !name || !mother) {
+                showNotification('لطفاً تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            var result = reduceByX(calculateAbjad(day, 'kabir') + calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 4);
+            var results = { 1: 'دشمن تو است', 2: 'دوست تو است', 3: 'در ظاهر دوست تو است', 4: 'هیچ خیری برای تو در او نیست' };
+            var __n=document.getElementById('dostValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('dostDescription', results[result] || '');
+            document.getElementById('dostResult').style.display = 'block';
+            showNotification('تشخیص دوست/دشمن انجام شد');
+        };
+window.calculateBimari12 = function calculateBimari12() {
+            var name = document.getElementById('bimari12Name').value.trim();
+            var mother = document.getElementById('bimari12Mother').value.trim();
+            var day = document.getElementById('bimari12Day').value;
+            if (!name || !mother || !day) {
+                showNotification('لطفاً تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            var result = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir') + calculateAbjad(day, 'kabir'), 12);
+            var results = {
+                1: 'از سحر و جن است',
+                2: 'از چشم (نظر) زن است',
+                3: 'از بیماری علاج‌ناپذیر است',
+                4: 'از چشم (نظر) مرد است',
+                5: 'از قرین (همنشین) مذکر است',
+                6: 'از باد طبیعی است یا باد اجنه یا نفخ است',
+                7: 'از عارضه زمینی است',
+                8: 'از تغییر خون است',
+                9: 'از صفرا است',
+                10: 'از سحر انسانی است',
+                11: 'از قرین مؤنث است',
+                12: 'از غم و اندوه است'
+            };
+            var __n=document.getElementById('bimari12Value'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('bimari12Description', results[result] || '');
+            document.getElementById('bimari12Result').style.display = 'block';
+            showNotification('تشخیص علت بیماری انجام شد');
+        };
+window.calculateGhaeb = function calculateGhaeb() {
+            var name = document.getElementById('ghaebName').value.trim();
+            var mother = document.getElementById('ghaebMother').value.trim();
+            var day = document.getElementById('ghaebDay').value;
+            if (!name || !mother) {
+                showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error');
+                return;
+            }
+            var result = reduceByX(calculateAbjad(name, 'special') + calculateAbjad(mother, 'special') + (day ? calculateAbjad(day, 'special') : 0), 4);
+            var results = { 1: 'زود می‌آید', 2: 'توقف می‌کند (معطل می‌شود)', 3: 'می‌ماند و بازنمی‌گردد', 4: 'دیر می‌آید' };
+            var __n=document.getElementById('ghaebValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('ghaebDescription', results[result] || '');
+            document.getElementById('ghaebResult').style.display = 'block';
+            showNotification('تشخیص آمدن غایب انجام شد');
+        };
+window.calculateBaht = function calculateBaht() {
+            var name = document.getElementById('bahtName').value.trim();
+            var mother = document.getElementById('bahtMother').value.trim();
+            if (!name || !mother) {
+                showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error');
+                return;
+            }
+            var r = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 4);
+            if (r === 4) r = 0;
+            var results = {
+                0: 'طالع اشرافی - این فرد می‌تواند در طبقه‌ای از اجتماع قرار گیرد که مرفه و ثروتمندند',
+                1: 'طالع حادثه‌ساز - این افراد تیرانداز هستند',
+                2: 'طالع کم‌درآمد - این طبقه‌ای است که افراد به سختی امرار معاش می‌کنند',
+                3: 'طالع عرفانی - این افراد به مسائل معنوی علاقه زیادی دارند'
+            };
+            var __n=document.getElementById('bahtValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('bahtDescription', results[r] || '');
+            document.getElementById('bahtResult').style.display = 'block';
+            showNotification('محاسبه بخت و اقبال انجام شد');
+        };
+window.calculateBimari = function calculateBimari() {
+            var name = document.getElementById('bimariName').value.trim();
+            var mother = document.getElementById('bimariMother').value.trim();
+            var day = document.getElementById('bimariDay').value;
+            if (!name || !mother || !day) {
+                showNotification('لطفاً تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            var result = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir') + calculateAbjad(day, 'kabir'), 7);
+            var results = {
+                1: 'علت بیماری از جن و موجودات ماورایی است',
+                2: 'بیماری از هوای آلوده یا تغییرات آب و هوایی ناشی شده است',
+                3: 'بیماری ممکن است از سحر یا چشم زخم باشد',
+                4: 'بیماری از چشم زخم یا حسادت دیگران است',
+                5: 'بیماری مربوط به خون یا گردش خون است',
+                6: 'بیماری از سودا یا افسردگی است',
+                7: 'بیماری از صفرا یا مشکلات گوارشی است'
+            };
+            var __n=document.getElementById('bimariValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('bimariDescription', results[result] || '');
+            document.getElementById('bimariResult').style.display = 'block';
+            showNotification('تشخیص علت بیماری انجام شد');
+        };
+window.calculateSetare = function calculateSetare() {
+            var name = document.getElementById('setareName').value.trim();
+            var mother = document.getElementById('setareMother').value.trim();
+            if (!name || !mother) {
+                showNotification('لطفاً اسم و اسم مادر را وارد کنید', 'error');
+                return;
+            }
+            var stars = [
+                { star: 'برج جدی', taleh: 'مریخ', nature: 'آتشی' },
+                { star: 'برج ثور', taleh: 'زهره', nature: 'خاکی' },
+                { star: 'برج جوزا', taleh: 'عطارد', nature: 'هوایی' },
+                { star: 'برج سرطان', taleh: 'ماه', nature: 'آبی' },
+                { star: 'برج اسد', taleh: 'خورشید', nature: 'آتشی' },
+                { star: 'برج سنبله', taleh: 'عطارد', nature: 'خاکی' },
+                { star: 'برج میزان', taleh: 'زهره', nature: 'هوایی' },
+                { star: 'برج عقرب', taleh: 'مریخ', nature: 'آبی' },
+                { star: 'برج قوس', taleh: 'مشتری', nature: 'آتشی' },
+                { star: 'برج جدی', taleh: 'زحل', nature: 'خاکی' },
+                { star: 'برج دلو', taleh: 'عطارد', nature: 'هوایی' },
+                { star: 'برج حوت', taleh: 'مشتری', nature: 'آبی' }
+            ];
+            var r = reduceByX(calculateAbjad(name, 'kabir') + calculateAbjad(mother, 'kabir'), 12);
+            var st = stars[r - 1];
+            var __n=document.getElementById('setareValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('setareDescription', 'برج: ' + st.star + ' - طالع: ' + st.taleh + ' - طبیعت: ' + st.nature);
+            document.getElementById('setareResult').style.display = 'block';
+            showNotification('محاسبه ستاره طالع انجام شد');
+        };
 function calculateAbjadCalc() {
     var text = document.getElementById('abjadText').value.trim();
     var type = document.getElementById('abjadType').value;
@@ -563,55 +590,66 @@ function calculateAdvancedMath() {
         showNotification('محاسبه انجام شد');
     } catch (e) { showNotification('خطا در محاسبه', 'error'); }
 }
-function calculateEzdevaj() {
-    var man = document.getElementById('ezdevajMan').value.trim();
-    var woman = document.getElementById('ezdevajWoman').value.trim();
-    if (!man || !woman) { showNotification('لطفاً هر دو اسم را وارد کنید', 'error'); return; }
-    var result = reduceByX(calculateAbjad(man, 'kabir') + calculateAbjad(woman, 'kabir') + 7, 9);
-    var results = {
-        1: 'ازدواج مناسب است - زن حاکم می‌شود',
-        2: 'ازدواج خیر و برکت است',
-        3: 'عاقبت می‌تواند ناخوش باشد',
-        4: 'ازدواج همراه با دلسردی',
-        5: 'ازدواج مناسب همراه با فرزند',
-        6: 'اختلاف مشکلات و طلاق احتمال ۸۰ درصد',
-        7: 'ازدواج عالی',
-        8: 'مناسب نیست - سختی، جدایی و خیانت',
-        9: 'همانند نتیجه ۸ است ولی فوت ندارد'
-    };
-    setElementText('ezdevajValue', 'عدد ' + result);
-    setElementText('ezdevajDescription', results[result] || '');
-    document.getElementById('ezdevajResult').style.display = 'block';
-    showNotification('محاسبه عاقبت ازدواج انجام شد');
-}
-function calculateHayran() {
-    var name = document.getElementById('hayranName').value.trim();
-    var mother = document.getElementById('hayranMother').value.trim();
-    if (!name || !mother) { showNotification('لطفاً نام و نام مادر را وارد کنید', 'error'); return; }
-    var total;
-    if (selectedType === 'adult') {
-        total = calculateAbjad(name, 'hejai') + calculateAbjad(mother, 'hejai');
-    } else {
-        var dayEl = document.getElementById('hayranDay');
-        total = calculateAbjad(name, 'hejai') + calculateAbjad(mother, 'hejai') + (dayEl ? calculateAbjad(dayEl.value, 'hejai') : 0);
-    }
-    var result = calculateRemainder(total, 9);
-    var results = {
-        1: 'طالع بلندپایه - زندگی مرفه و ثروتمند',
-        2: 'طالع متوسط - زندگی متوسط با تلاش',
-        3: 'طالع کوتاه - زندگی پرچالش',
-        4: 'طالع هنرمند - خلاق، مشهور',
-        5: 'طالع موسیقیدان - هنرمند، تیزهوش',
-        6: 'طالع شاعر - عاطفی، علاقه‌مند به شعر',
-        7: 'طالع ورزشکار - قوی، ورزشکار',
-        8: 'طالع تاجر - باهوش، تاجر موفق',
-        9: 'طالع عابد - معنوی، صبور'
-    };
-    setElementText('hayranNumber', 'مرتبه ' + result);
-    setElementText('hayranDescription', results[result] || '');
-    document.getElementById('hayranResult').style.display = 'block';
-    showNotification('محاسبه دلیل الحیران انجام شد');
-}
+window.calculateEzdevaj = function calculateEzdevaj() {
+            var man = document.getElementById('ezdevajMan').value.trim();
+            var woman = document.getElementById('ezdevajWoman').value.trim();
+            if (!man || !woman) {
+                showNotification('لطفاً هر دو اسم را وارد کنید', 'error');
+                return;
+            }
+            var result = reduceByX(calculateAbjad(man, 'kabir') + calculateAbjad(woman, 'kabir') + 7, 9);
+            var results = {
+                1: 'ازدواج مناسب است - زن حاکم می‌شود',
+                2: 'ازدواج خیر و برکت است',
+                3: 'عاقبت می‌تواند ناخوش باشد',
+                4: 'ازدواج همراه با دلسردی',
+                5: 'ازدواج مناسب همراه با فرزند',
+                6: 'اختلاف مشکلات و طلاق احتمال ۸۰ درصد',
+                7: 'ازدواج عالی',
+                8: 'مناسب نیست - سختی، جدایی و خیانت',
+                9: 'همانند نتیجه ۸ است ولی فوت ندارد'
+            };
+            var __n=document.getElementById('ezdevajValue'); if(__n){__n.style.display='none'; __n.textContent='';}
+            setElementText('ezdevajDescription', results[result] || '');
+            document.getElementById('ezdevajResult').style.display = 'block';
+            showNotification('محاسبه عاقبت ازدواج انجام شد');
+        };
+window.calculateHayran = function calculateHayran() {
+            var name = document.getElementById('hayranName').value.trim();
+            var mother = document.getElementById('hayranMother').value.trim();
+            if (!name || !mother) {
+                showNotification('لطفاً نام و نام مادر را وارد کنید', 'error');
+                return;
+            }
+            var total;
+            if (selectedType === 'adult') {
+                total = calculateAbjad(name, 'hejai') + calculateAbjad(mother, 'hejai');
+            } else {
+                var dayEl = document.getElementById('hayranDay');
+                total = calculateAbjad(name, 'hejai') + calculateAbjad(mother, 'hejai') + (dayEl ? calculateAbjad(dayEl.value, 'hejai') : 0);
+            }
+            var result = calculateRemainder(total, 9);
+            var results = {
+                1: 'طالع بلندپایه - زندگی مرفه و ثروتمند',
+                2: 'طالع متوسط - زندگی متوسط با تلاش',
+                3: 'طالع کوتاه - زندگی پرچالش',
+                4: 'طالع هنرمند - خلاق، مشهور',
+                5: 'طالع موسیقیدان - هنرمند، تیزهوش',
+                6: 'طالع شاعر - عاطفی، علاقه‌مند به شعر',
+                7: 'طالع ورزشکار - قوی، ورزشکار',
+                8: 'طالع تاجر - باهوش، تاجر موفق',
+                9: 'طالع عابد - معنوی، صبور'
+            };
+            setElementText('hayranNumber', 'مرتبه ' + result);
+            setElementText('hayranDescription', results[result] || '');
+            document.getElementById('hayranResult').style.display = 'block';
+            showNotification('محاسبه دلیل الحیران انجام شد');
+        
+            try {
+                var __r = (typeof result !== 'undefined' ? result : (typeof finalResult !== 'undefined' ? finalResult : null));
+                if (__r != null && typeof showDalilRankImages === 'function') showDalilRankImages(__r, selectedType, selectedGender);
+            } catch (e) {}
+        };
 function calculateRaml() {
     var name = document.getElementById('ramlName').value.trim();
     var mother = document.getElementById('ramlMother').value.trim();
@@ -798,18 +836,39 @@ function numberToAbjadLetters(number) {
     return out;
 }
 Object.assign(abjadKabir, {'پ':2,'چ':3,'ژ':7,'گ':20});
-function calculateSotareChini(){
- const ids=['sotareManName','sotareManMother','sotareWomanName','sotareWomanMother'];
- const vals=ids.map(id=>document.getElementById(id).value.trim());
- if(vals.some(v=>!v)){showNotification('لطفاً همه فیلدها را پر کنید','error');return;}
- const manSum=calculateAbjad(vals[0],'kabir')+calculateAbjad(vals[1],'kabir');
- const womanSum=calculateAbjad(vals[2],'kabir')+calculateAbjad(vals[3],'kabir');
- const remainder=(manSum+womanSum)%5;let resultType,resultText;
- if(remainder===1||remainder===3){resultType='✅ سازگار';resultText='این دو نفر از لحاظ اخلاقی و رفتاری با هم سازگاری دارند. تفاهم و همدلی خوبی بین آنها وجود خواهد داشت.';}
- else if(remainder===2||remainder===4){resultType='❌ ناسازگار';resultText='این دو نفر از لحاظ اخلاقی و رفتاری سازگاری ندارند. نیاز به تلاش و گذشت بیشتری برای تفاهم دارند.';}
- else{resultType='⚠️ دخالت خانواده';resultText='ممکن است مخالفت و دخالت خانواده‌ها باعث ایجاد مشکل در این ارتباط شود. نیاز به مدیریت روابط خانوادگی دارید.';}
- const box=document.getElementById('sotareResult');box.innerHTML='<h3>'+resultType+'</h3><p>'+resultText+'</p>';box.style.display='block';showNotification('نتیجه آماده شد');
-}
+window.calculateSotareChini = function calculateSotareChini() {
+            var manName = document.getElementById('sotareManName').value.trim();
+            var manMother = document.getElementById('sotareManMother').value.trim();
+            var womanName = document.getElementById('sotareWomanName').value.trim();
+            var womanMother = document.getElementById('sotareWomanMother').value.trim();
+            if (!manName || !manMother || !womanName || !womanMother) {
+                showNotification('لطفاً همه فیلدها را پر کنید', 'error');
+                return;
+            }
+            var manSum = calculateAbjad(manName, 'kabir') + calculateAbjad(manMother, 'kabir');
+            var womanSum = calculateAbjad(womanName, 'kabir') + calculateAbjad(womanMother, 'kabir');
+            var total = manSum + womanSum;
+            var remainder = total % 5;
+            var resultType, resultText;
+            if (remainder === 1 || remainder === 3) {
+                resultType = "✅ سازگار";
+                resultText = "این دو نفر از لحاظ اخلاقی و رفتاری با هم سازگاری دارند. تفاهم و همدلی خوبی بین آنها وجود خواهد داشت.";
+            } else if (remainder === 2 || remainder === 4) {
+                resultType = "❌ ناسازگار";
+                resultText = "این دو نفر از لحاظ اخلاقی و رفتاری سازگاری ندارند. نیاز به تلاش و گذشت بیشتری برای تفاهم دارند.";
+            } else {
+                resultType = "⚠️ دخالت خانواده";
+                resultText = "ممکن است مخالفت و دخالت خانواده‌ها باعث ایجاد مشکل در این ارتباط شود. نیاز به مدیریت روابط خانوادگی دارید.";
+            }
+            document.getElementById('sotareResult').innerHTML =
+                '<h3 style="color:#1A365D;text-align:center;">' + resultType + '</h3>' +
+                '<p style="line-height:1.6;color:#1A1A1A;">' + resultText + '</p>' +
+                '<div style="margin-top:10px;padding:8px;background:rgba(255,255,255,0.05);border-radius:8px;color:#1A1A1A;font-size:0.8rem;">' +
+                '🔢 جمع کل: ' + total + ' | باقیمانده: ' + remainder + ' | تقسیم بر ۵' +
+                '</div>';
+            document.getElementById('sotareResult').style.display = 'block';
+            showNotification('محاسبه ستاره چینی انجام شد');
+        };
 function calculateMokel(){
     const name=document.getElementById('mokelName')?.value.trim();
     const request=document.getElementById('mokelRequest')?.value.trim();
@@ -834,30 +893,61 @@ function calculateMokel(){
       '<p><small>🔁 تعداد تکرار: '+abjadValue+' بار</small></p><p><small>🕯️ عمل: عود + صلوات</small></p></div>';
     box.style.display='block';showNotification('نتیجه استخراج موکل آماده شد');
 }
-function calculateAsmani(){
-    const number=parseInt(document.getElementById('asmaniNumber')?.value,10);
-    if(!Number.isInteger(number)||number<1||number>1000){showNotification('لطفاً عددی بین ۱ تا ۱۰۰۰ وارد کنید','error');return;}
-    const match=findAsma(number);
-    const exact=match.exact?'دقیق':'نزدیک‌ترین';
-    const extra=match.found&&!match.exact?' (عدد '+match.number+'، اختلاف '+match.diff+')':'';
-    const resultText='<h3 style="color:#ffd700;text-align:center">🌟 اسماء الحسنی</h3>'+
-      '<p><strong>عدد مورد نظر:</strong> '+number+'</p>'+
-      '<p><strong>اسم متناظر ('+exact+'):</strong> '+esc((match.name||'یافت نشد')+extra)+'</p>'+
-      '<div style="margin-top:10px;padding:8px;background:rgba(255,255,255,.1);border-radius:8px"><small>✨ برای عبادت و ذکر روزانه می‌توانید این اسم را تکرار کنید</small></div>';
-    const box=document.getElementById('asmaniResult');box.innerHTML=resultText;box.style.display='block';
-    showNotification('جستجوی اسماء الحسنی انجام شد');
-}
-function calculateMarriageAge(){
- const day=parseInt(document.getElementById('marriageDay').value,10),month=parseInt(document.getElementById('marriageMonth').value,10),year=parseInt(document.getElementById('marriageYear').value,10);
- const resultBox=document.getElementById('marriageAgeResult');resultBox.style.display='none';
- if(!day||!month||!year||day<1||day>31||month<1||month>12||year<1200||year>1450){showNotification('لطفاً روز، ماه و سال تولد را درست وارد کن.','error');return;}
- const dm=String(day).padStart(2,'0')+String(month).padStart(2,'0');const dmNum=parseInt(dm,10);const product=dmNum*year;const digits=String(product).split('').map(d=>parseInt(d,10));
- const maxDigit=Math.max(...digits);const hitIndices=digits.map((d,i)=>d===maxDigit?i:-1).filter(i=>i!==-1);const primaryIndex=hitIndices[0];
- const ages=[17+primaryIndex,17+primaryIndex+8,17+primaryIndex+16];const labels=['نخست','دوم','سوم'];
- const points=ages.map((age,idx)=>'<div style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:68px;margin:6px"><strong style="font-size:'+(idx===0?'34px':'27px')+';color:'+(idx===0?'#e8c65a':'#cfc3a5')+'">'+String(age).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+'</strong><span style="font-size:12px;color:#cfc3a5">'+labels[idx]+'</span></div>').join('');
- resultBox.innerHTML='<h3 style="text-align:center;color:#e8c65a">سه نقطه‌ی روشن در مسیر عمر</h3><div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:12px 0">'+points+'</div><div style="padding:14px;border:1px solid rgba(201,162,39,.25);border-radius:12px;color:#cfc3a5;line-height:2;text-align:center"><p>سن ازدواج شما احتمالاً یکی از همین سه عدد است — البته قطعیت و سرنوشت تنها در دست خداوند است، الله اعلم بالصواب. اگر دقیقاً با هیچ‌کدام از این اعداد مطابقت نداشت، جای نگرانی نیست؛ معمولاً با یک سال کمتر یا بیشتر نسبت به همین سه عدد همراه است.</p><p style="color:#e8c65a">پیشنهاد می‌کنیم بین خانواده، اقوام و دوستان خود امتحانش کنید و ببینید چقدر دقیق است ✦</p></div>';
- resultBox.style.display='block';showNotification('محاسبه سن ازدواج انجام شد');resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
+window.calculateAsmani = function calculateAsmani() {
+            var number = parseInt(document.getElementById('asmaniNumber').value);
+            if (!number || number < 1 || number > 1000) {
+                showNotification('لطفاً عددی بین 1 تا 1000 وارد کنید', 'error');
+                return;
+            }
+            var result = findAsma(number);
+            var exact = result.exact ? "دقیق" : "نزدیکترین";
+            var resultText = '';
+            if (result.found) {
+                var extraInfo = '';
+                if (!result.exact) {
+                    extraInfo = ' (نزدیکترین: ' + result.number + ' | اختلاف: ' + result.diff + ')';
+                }
+                resultText =
+                    '<h3 style="color:#1A365D;text-align:center;">🌟 اسماء الحسنی</h3>' +
+                    '<p style="color:#1A1A1A;"><strong>عدد مورد نظر:</strong> ' + number + '</p>' +
+                    '<p style="color:#1A1A1A;"><strong>اسم متناظر (' + exact + '):</strong> ' + result.name + extraInfo + '</p>' +
+                    '<div style="margin-top:10px;padding:8px;background:rgba(255,255,255,0.05);border-radius:8px;">' +
+                    '<small style="color:#1A1A1A;">✨ برای عبادت و ذکر روزانه می‌توانید این اسم را تکرار کنید</small>' +
+                    '</div>';
+            } else {
+                resultText =
+                    '<h3 style="color:#1A365D;text-align:center;">🌟 اسماء الحسنی</h3>' +
+                    '<p style="color:#1A1A1A;"><strong>عدد مورد نظر:</strong> ' + number + '</p>' +
+                    '<p style="color:#ff6b6b;">❌ اسمی برای این عدد یافت نشد</p>';
+            }
+            document.getElementById('asmaniResult').innerHTML = resultText;
+            document.getElementById('asmaniResult').style.display = 'block';
+            showNotification('جستجوی اسماء الحسنی انجام شد');
+        };
+window.calculateMarriageAge = function calculateMarriageAge(){
+  var dayInput=document.getElementById('marriageDay'),monthInput=document.getElementById('marriageMonth');
+  var d=parseInt((dayInput||{}).value,10),m=parseInt((monthInput||{}).value,10),y=parseInt((document.getElementById('marriageYear')||{}).value,10);
+  if(!d||d<1||d>31||!m||m<1||m>12||!y||y<1200||y>1450){showNotification('روز ۱ تا ۳۱، ماه ۱ تا ۱۲ و سال ۱۲۰۰ تا ۱۴۵۰ وارد کنید','error');return;}
+  var dayText=String(d).padStart(2,'0'),monthText=String(m).padStart(2,'0');
+  var dm=parseInt(dayText+monthText,10),result=dm*y,digits=String(result).split('').map(Number);
+  var primary=digits.length?Math.max.apply(null,digits):0,primaryIndex=digits.indexOf(primary);
+  var ages=[17+primaryIndex,25+primaryIndex,33+primaryIndex];
+  var box=document.getElementById('marriageAgeResult'),value=document.getElementById('marriageAgeValue'),desc=document.getElementById('marriageAgeDescription'),advice=document.getElementById('marriageAgeAdvice');
+  if(value)value.textContent='عدد محاسبه: '+result;
+  if(desc)desc.innerHTML='📅 تاریخ ورودی: '+dayText+'/'+monthText+'/'+y+'<br>🔢 عدد روز-ماه: '+dm+'<br>⭐ بزرگ‌ترین رقم نتیجه: '+primary+'<br>📍 جایگاه اولین تکرار آن (از صفر): '+primaryIndex;
+  if(advice)advice.innerHTML='<strong>راهنما:</strong><br>این سه عدد بر اساس فرمول ارائه‌شده محاسبه شده‌اند و پیش‌بینی قطعی درباره زمان ازدواج نیستند.';
+  if(box)box.style.display='block';
+  var three=document.getElementById('marriageThreeResult');
+  if(three){
+    three.style.display='block';
+    var outYears=document.getElementById('marriageOutYears'),outMonths=document.getElementById('marriageOutMonths'),outDays=document.getElementById('marriageOutDays');
+    if(outYears)outYears.textContent=String(ages[0]);
+    if(outMonths)outMonths.textContent=String(ages[1]);
+    if(outDays)outDays.textContent=String(ages[2]);
+    var caption=three.querySelector('.marriage-three-caption');if(caption)caption.textContent='سه سن احتمالی (سال)';
+  }
+  try{if(typeof window.v8ServerFirstSave==='function')window.v8ServerFirstSave('marriage_age',{day:d,month:m,year:y,result:result,primaryIndex:primaryIndex,ages:ages})}catch(e){}
+};
 
 
 
