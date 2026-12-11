@@ -1,0 +1,60 @@
+name: Test Supabase migrations
+
+on:
+  push:
+    paths:
+      - 'supabase/**'
+      - 'scripts/test-migrations.sh'
+      - '.github/workflows/test-migrations.yml'
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'scripts/test-migrations.sh'
+      - '.github/workflows/test-migrations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-migrations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-migrations:
+    name: Fresh local Supabase migration test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start isolated local Supabase stack
+        run: supabase start -x studio,edge-runtime,logflare,vector,supavisor,inbucket
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Apply and verify every migration
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          supabase status --output env > "$RUNNER_TEMP/supabase.env"
+          DB_URL="$(sed -n 's/^DB_URL=//p' "$RUNNER_TEMP/supabase.env" | sed 's/^"//; s/"$//')"
+          if [[ -z "$DB_URL" ]]; then
+            echo "Could not obtain the local disposable database URL from Supabase CLI." >&2
+            cat "$RUNNER_TEMP/supabase.env"
+            exit 1
+          fi
+          bash scripts/test-migrations.sh "$DB_URL"
+
+      - name: Stop isolated local Supabase stack
+        if: always()
+        run: supabase stop --no-backup
