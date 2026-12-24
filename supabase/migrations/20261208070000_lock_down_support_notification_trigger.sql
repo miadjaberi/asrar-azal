@@ -1,1 +1,0 @@
-revoke execute on function public.asrar_create_support_notification() from public, anon, authenticated;
